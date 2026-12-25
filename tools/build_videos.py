@@ -5,7 +5,8 @@ Usage: python tools/build_videos.py [--source _source] [--only 1|2]
 The second clip gets opaque replacement labels drawn over the player and friend
 names on every frame where they are visible. Labels are rendered as small
 supersampled RGBA sprites and composited on raw 1920x864 frames before encoding,
-so no blur, ghosting or partial-name frames survive.
+so no blur, ghosting or partial-name frames survive. It is trimmed to start at
+0:14 before encoding.
 
 Outputs:
   assets/video/01-gamespace-launcher.mp4
@@ -44,7 +45,8 @@ SOURCES = {
     2: {
         "file": "video_2026-12-25_14-37-42.mp4",
         "slug": "02-game-lobby",
-        "poster_time": 14.2,
+        "trim_start": 14.0,
+        "poster_time": 0.2,
     },
 }
 
@@ -186,11 +188,11 @@ def static_rules() -> list[dict]:
     ]
 
 
-def build_timeline() -> list[list[tuple[str, tuple[int, int, int, int], int, int]]]:
-    """Return per-frame overlay ops: (text, box, radius, font_size)."""
+def build_timeline(offset_frames: int = 0, total_frames: int = 1338) -> list[list[tuple[str, tuple[int, int, int, int], int, int]]]:
+    """Return per-frame overlay ops for the trimmed output: (text, box, radius, font_size)."""
     rules = static_rules()
     timeline: list[list[tuple[str, tuple[int, int, int, int], int, int]]] = []
-    for k in range(1338):
+    for k in range(offset_frames, total_frames):
         ops: list[tuple[str, tuple[int, int, int, int], int, int]] = []
         for rule in rules:
             if rule["start"] <= k <= rule["end"]:
@@ -228,7 +230,12 @@ def transcode(
     timeline: list[list] | None,
     factory: TagFactory | None,
     total_frames: int | None,
+    trim_start: float = 0.0,
+    offset_frames: int = 0,
 ) -> int:
+    video_filter = f"fps={FPS},scale={W}:{H}:flags=lanczos"
+    if offset_frames:
+        video_filter += f",trim=start_frame={offset_frames},setpts=PTS-STARTPTS"
     decode_cmd = [
         ffmpeg,
         "-hide_banner",
@@ -237,7 +244,7 @@ def transcode(
         "-i",
         str(src),
         "-vf",
-        f"fps={FPS},scale={W}:{H}:flags=lanczos",
+        video_filter,
         "-f",
         "rawvideo",
         "-pix_fmt",
@@ -266,6 +273,10 @@ def transcode(
         "0:v:0",
         "-map",
         "1:a:0?",
+    ]
+    if trim_start:
+        encode_cmd += ["-af", f"atrim=start={trim_start},asetpts=PTS-STARTPTS"]
+    encode_cmd += [
         "-c:v",
         "libx264",
         "-preset",
@@ -307,7 +318,7 @@ def transcode(
                 k = count
                 if timeline is not None and factory is not None and k < len(timeline):
                     arr = np.frombuffer(raw, dtype=np.uint8).reshape(H, W, 3).copy()
-                    patch_tail(arr, k)
+                    patch_tail(arr, k + offset_frames)
                     frame = Image.fromarray(arr, "RGB")
                     apply_ops(frame, timeline[k], factory)
                     enc.stdin.write(frame.tobytes())
@@ -405,7 +416,9 @@ def main() -> None:
     poster_dir.mkdir(parents=True, exist_ok=True)
 
     factory = TagFactory(FONT_PATH)
-    timeline = build_timeline()
+    timelines = {
+        2: build_timeline(offset_frames=round(float(SOURCES[2].get("trim_start", 0.0)) * FPS)),
+    }
     report_path = ROOT / "tools" / "video-report.json"
     previous = {}
     if report_path.exists():
@@ -422,9 +435,21 @@ def main() -> None:
         poster = poster_dir / f"{info['slug']}.webp"
         if args.only is None or args.only == clip:
             if not args.skip_encode:
-                frames = 1338 if clip == 2 else None
+                trim_start = float(info.get("trim_start", 0.0))
+                offset_frames = round(trim_start * FPS)
+                frames = 1338 - offset_frames if clip == 2 else None
                 print(f"clip {clip}: decoding and encoding {src.name}", flush=True)
-                transcode(clip, src, dst, ffmpeg, timeline if clip == 2 else None, factory, frames)
+                transcode(
+                    clip,
+                    src,
+                    dst,
+                    ffmpeg,
+                    timelines[2] if clip == 2 else None,
+                    factory,
+                    frames,
+                    trim_start=trim_start,
+                    offset_frames=offset_frames,
+                )
                 make_poster(dst, poster, info["poster_time"], ffmpeg)
             meta = probe(dst, ffmpeg)
             entry = {

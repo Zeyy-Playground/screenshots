@@ -39,8 +39,8 @@
     "source_bytes": 56117095,
     "video": "assets/video/02-game-lobby.mp4",
     "poster": "assets/posters/02-game-lobby.webp",
-    "poster_time": 14.2,
-    "poster_bytes": 70458,
+    "poster_time": 0.2,
+    "poster_bytes": 70886,
     "transcode": {
       "codec": "h264",
       "profile": "High",
@@ -48,11 +48,11 @@
       "height": 864,
       "pix_fmt": "yuv420p",
       "fps": "30",
-      "frames": 1338,
-      "video_duration": 44.6,
-      "duration": 44.6,
-      "bytes": 12187396,
-      "bit_rate": 2186000,
+      "frames": 918,
+      "video_duration": 30.6,
+      "duration": 30.6,
+      "bytes": 8886370,
+      "bit_rate": 2323000,
       "tags": {
         "\u00a9too": [
           "Lavf63.1.102"

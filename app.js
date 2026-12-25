@@ -20,10 +20,10 @@
   function applyTheme(theme, persist) {
     root.setAttribute("data-theme", theme);
     if (themeMeta) {
-      themeMeta.setAttribute("content", theme === "dark" ? "#17100C" : "#F5ECDD");
+      themeMeta.setAttribute("content", theme === "dark" ? "#0D1724" : "#EDF3F9");
     }
     if (themeToggle) {
-      var label = theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap";
+      var label = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
       themeToggle.setAttribute("aria-label", label);
       themeToggle.setAttribute("title", label);
     }
@@ -87,9 +87,9 @@
   function formatSize(bytes) {
     var value = Number(bytes) || 0;
     if (value >= 1024 * 1024 * 1024) {
-      return (value / (1024 * 1024 * 1024)).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + " GB";
+      return (value / (1024 * 1024 * 1024)).toLocaleString("en-US", { maximumFractionDigits: 1 }) + " GB";
     }
-    return (value / (1024 * 1024)).toLocaleString("id-ID", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " MB";
+    return (value / (1024 * 1024)).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + " MB";
   }
 
   function make(tag, className, text) {
@@ -153,16 +153,16 @@
     if (galleryState) {
       galleryState.className = "state state--error";
       fillState(galleryState, {
-        title: "Arsip layar gagal dimuat.",
-        text: "media.json tidak dapat dibaca. Jika halaman dibuka langsung dari berkas, jalankan lewat server lokal atau GitHub Pages, lalu coba lagi.",
-        actionLabel: "Coba muat ulang",
+        title: "Screenshots failed to load.",
+        text: "media.json could not be read. If you opened the page directly from a file, run it through a local server or GitHub Pages, then try again.",
+        actionLabel: "Try again",
         onAction: loadMedia
       });
     }
     setVideoState("state--clips state--error", {
-      title: "Klip gagal dimuat.",
-      text: "media.json tidak dapat dibaca. Periksa berkas tersebut, lalu coba lagi.",
-      actionLabel: "Coba muat ulang",
+      title: "Clips failed to load.",
+      text: "media.json could not be read. Check the file, then try again.",
+      actionLabel: "Try again",
       onAction: loadMedia
     });
   }
@@ -171,7 +171,7 @@
     var button = make("button", "shot-card");
     button.type = "button";
     button.dataset.id = item.id;
-    button.setAttribute("aria-label", "Perbesar " + item.title + ", layar " + item.number);
+    button.setAttribute("aria-label", "Enlarge " + item.title + ", screenshot " + item.number);
 
     var frame = make("span", "shot-card__frame");
     var image = document.createElement("img");
@@ -188,7 +188,7 @@
       }
       button.dataset.broken = "true";
       image.hidden = true;
-      frame.appendChild(make("span", "shot-card__fallback", "Pratinjau tidak tersedia. Buka untuk mencoba gambar penuh."));
+      frame.appendChild(make("span", "shot-card__fallback", "Preview unavailable. Open to try the full image."));
     });
     frame.appendChild(image);
 
@@ -219,12 +219,12 @@
     video.width = Number(item.width) || 1920;
     video.height = Number(item.height) || 864;
     video.src = item.src;
-    video.setAttribute("aria-label", "Putar klip " + item.title);
+    video.setAttribute("aria-label", "Play clip " + item.title);
     if (item.width && item.height) {
       video.style.aspectRatio = item.width + " / " + item.height;
     }
-    video.appendChild(document.createTextNode("Browser ini tidak dapat memutar klip. "));
-    var fallbackLink = make("a", "", "Unduh berkas MP4");
+    video.appendChild(document.createTextNode("This browser cannot play the clip. "));
+    var fallbackLink = make("a", "", "Download MP4 file");
     fallbackLink.href = item.src;
     fallbackLink.setAttribute("download", "");
     video.appendChild(fallbackLink);
@@ -235,8 +235,8 @@
       }
       var note = make("p", "clip__error");
       note.setAttribute("role", "status");
-      note.appendChild(document.createTextNode("Klip tidak dapat diputar di browser ini. Coba browser lain atau "));
-      var link = make("a", "", "unduh berkas MP4");
+      note.appendChild(document.createTextNode("This clip cannot play in this browser. Try another browser or "));
+      var link = make("a", "", "download the MP4 file");
       link.href = item.src;
       link.setAttribute("download", "");
       note.appendChild(link);
@@ -247,7 +247,7 @@
 
     var body = make("div", "clip__body");
     var topline = make("div", "clip__topline");
-    topline.appendChild(make("span", "clip__num", "Klip " + item.number));
+    topline.appendChild(make("span", "clip__num", "Clip " + item.number));
     var durationText = formatDuration(item.duration);
     if (item.bytes) {
       durationText += " · " + formatSize(item.bytes);
@@ -258,9 +258,9 @@
     if (item.description) {
       body.appendChild(make("p", "clip__desc", item.description));
     }
-    var openButton = make("button", "clip__open", "Buka di pratinjau");
+    var openButton = make("button", "clip__open", "Open in preview");
     openButton.type = "button";
-    openButton.setAttribute("aria-label", "Buka klip " + item.title + " di pratinjau");
+    openButton.setAttribute("aria-label", "Open clip " + item.title + " in preview");
     openButton.addEventListener("click", function () {
       openLightbox(item.id, openButton);
     });
@@ -289,7 +289,7 @@
     var grouped = new Map();
     rawGroups.forEach(function (group) {
       if (group && group.id) {
-        groupTitles.set(group.id, group.title || "Bagian");
+        groupTitles.set(group.id, group.title || "Section");
         grouped.set(group.id, []);
       }
     });
@@ -307,10 +307,10 @@
       return group && group.id && grouped.has(group.id);
     });
     if (unknown.length) {
-      var fallbackId = "lainnya";
-      groups = groups.concat([{ id: fallbackId, index: pad2(groups.length + 1), title: "Lainnya", note: "Berkas di luar kelompok utama." }]);
+      var fallbackId = "other";
+      groups = groups.concat([{ id: fallbackId, index: pad2(groups.length + 1), title: "Other", note: "Files outside the main groups." }]);
       grouped.set(fallbackId, unknown);
-      groupTitles.set(fallbackId, "Lainnya");
+      groupTitles.set(fallbackId, "Other");
     }
 
     var imageItems = items.filter(function (item) {
@@ -320,9 +320,9 @@
       return item.type === "video";
     });
 
-    document.title = (site.title || "Zeyy Playground") + " | Tangkapan layar ROM";
+    document.title = (site.title || "Zeyy Playground") + " | ROM Screenshots";
     if (heroCount) {
-      heroCount.textContent = imageItems.length + " layar, " + videoItems.length + " klip";
+      heroCount.textContent = imageItems.length + " screens, " + videoItems.length + " clips";
     }
 
     if (galleryState) {
@@ -341,17 +341,17 @@
     if (!items.length) {
       galleryState.className = "state state--error";
       fillState(galleryState, {
-        title: "Belum ada layar di arsip.",
-        text: "media.json belum memuat item. Tambahkan item bertipe image beserta berkasnya, lalu muat ulang halaman.",
-        actionLabel: "Muat ulang halaman",
+        title: "No screenshots in the archive yet.",
+        text: "media.json has no items yet. Add image items with their files, then reload the page.",
+        actionLabel: "Reload page",
         onAction: function () {
           window.location.reload();
         }
       });
       setVideoState("state--clips", {
-        title: "Belum ada klip di arsip.",
-        text: "media.json belum memuat item bertipe video. Tambahkan klipnya, lalu muat ulang halaman.",
-        actionLabel: "Muat ulang halaman",
+        title: "No clips in the archive yet.",
+        text: "media.json has no video items yet. Add a clip, then reload the page.",
+        actionLabel: "Reload page",
         onAction: function () {
           window.location.reload();
         }
@@ -371,12 +371,12 @@
         return;
       }
       groupCount += 1;
-      var targetId = "grup-" + String(group.id).replace(/[^a-zA-Z0-9_-]/g, "-");
+      var targetId = "group-" + String(group.id).replace(/[^a-zA-Z0-9_-]/g, "-");
 
       var link = make("a");
       link.href = "#" + targetId;
       link.appendChild(make("span", "chapter-nav__num", group.index || pad2(groupCount)));
-      link.appendChild(document.createTextNode(group.title || "Bagian"));
+      link.appendChild(document.createTextNode(group.title || "Section"));
       chapterFrag.appendChild(link);
 
       var section = make("section", "group group--" + String(group.id).replace(/[^a-zA-Z0-9_-]/g, "-"));
@@ -388,7 +388,7 @@
       var head = make("div", "group__head");
       head.appendChild(make("span", "group__index", group.index || pad2(groupCount)));
       var headText = make("div", "group__head-text");
-      var heading = make("h3", "group__title", group.title || "Bagian");
+      var heading = make("h3", "group__title", group.title || "Section");
       heading.id = titleId;
       headText.appendChild(heading);
       if (group.note) {
@@ -413,9 +413,9 @@
       if (groupCount === 0) {
         galleryState.className = "state";
         fillState(galleryState, {
-          title: "Belum ada layar di arsip.",
-          text: "media.json belum memuat item bertipe image. Tambahkan layarnya, lalu muat ulang halaman.",
-          actionLabel: "Muat ulang halaman",
+          title: "No screenshots in the archive yet.",
+          text: "media.json has no image items yet. Add screenshots, then reload the page.",
+          actionLabel: "Reload page",
           onAction: function () {
             window.location.reload();
           }
@@ -427,9 +427,9 @@
 
     if (!videoItems.length) {
       setVideoState("state--clips", {
-        title: "Belum ada klip di arsip.",
-        text: "media.json belum memuat item bertipe video. Tambahkan klipnya, lalu muat ulang halaman.",
-        actionLabel: "Muat ulang halaman",
+        title: "No clips in the archive yet.",
+        text: "media.json has no video items yet. Add a clip, then reload the page.",
+        actionLabel: "Reload page",
         onAction: function () {
           window.location.reload();
         }
@@ -521,9 +521,9 @@
 
   function groupLabelFor(item) {
     if (item.type === "video") {
-      return "Rekaman";
+      return "Clips";
     }
-    return groupTitles.get(item.group) || "Layar";
+    return groupTitles.get(item.group) || "Screens";
   }
 
   function finishImage(token) {
@@ -548,7 +548,7 @@
     lbCounter.textContent = pad2(index + 1) + " / " + pad2(count);
     lbGroup.textContent = groupLabelFor(item);
     lbCanvas.classList.remove("is-error");
-    lbAnnounce.textContent = (item.type === "video" ? "Klip " : "Layar ") + (index + 1) + " dari " + count + ": " + item.title;
+    lbAnnounce.textContent = (item.type === "video" ? "Clip " : "Screenshot ") + (index + 1) + " of " + count + ": " + item.title;
 
     if (item.type === "video") {
       lbImg.onload = null;
@@ -560,7 +560,7 @@
       lbVideo.poster = item.poster || "";
       lbVideo.width = Number(item.width) || 1920;
       lbVideo.height = Number(item.height) || 864;
-      lbVideo.setAttribute("aria-label", "Putar klip " + item.title);
+      lbVideo.setAttribute("aria-label", "Play clip " + item.title);
 
       var clearVideoStatus = function () {
         if (token === renderToken) {
@@ -574,9 +574,9 @@
         if (token !== renderToken) {
           return;
         }
-        setStatus("Klip tidak dapat diputar di browser ini. Coba browser lain atau buka berkas MP4 langsung.");
+        setStatus("This clip cannot play in this browser. Try another browser or open the MP4 file directly.");
       };
-      setStatus("Memuat klip...");
+      setStatus("Loading clip...");
       lbVideo.src = item.src;
       lbVideo.load();
       return;
@@ -605,7 +605,7 @@
       }
       lbCanvas.classList.remove("is-switching");
       lbCanvas.classList.add("is-error");
-      setStatus("Gambar tidak dapat dimuat. Periksa koneksi, lalu pilih layar lain atau buka ulang halaman.");
+      setStatus("The image could not be loaded. Check your connection, then pick another screenshot or reload the page.");
     };
     lbImg.src = item.src;
     if (lbImg.complete && lbImg.naturalWidth > 0) {
@@ -639,8 +639,8 @@
       }
     }
     document.body.classList.add("lightbox-open");
-    lbPrev.setAttribute("aria-label", "Item sebelumnya");
-    lbNext.setAttribute("aria-label", "Item berikutnya");
+    lbPrev.setAttribute("aria-label", "Previous item");
+    lbNext.setAttribute("aria-label", "Next item");
     showItem(item._order);
     if (lbClose) {
       lbClose.focus();

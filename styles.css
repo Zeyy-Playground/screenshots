@@ -15,34 +15,34 @@
 }
 
 :root {
-  --bg: #f5ecdd;
-  --surface: #fbf6ec;
-  --surface-2: #ede1ce;
-  --surface-3: #e4d5bf;
-  --ink: #2b1c13;
-  --muted: #66503f;
-  --line: rgba(43, 28, 19, 0.17);
-  --line-strong: rgba(43, 28, 19, 0.34);
-  --terra: #a84320;
-  --terra-strong: #8e3618;
-  --on-terra: #fff6ea;
-  --olive: #596531;
-  --olive-soft: #dfe4c8;
-  --hero-terra: #c2572f;
-  --hero-olive: #6d7a42;
-  --frame: #2a1b12;
+  --bg: #edf3f9;
+  --surface: #f7fafd;
+  --surface-2: #e1ebf5;
+  --surface-3: #d2e0ef;
+  --ink: #10263f;
+  --muted: #46607c;
+  --line: rgba(16, 38, 63, 0.16);
+  --line-strong: rgba(16, 38, 63, 0.34);
+  --accent: #1e5a9e;
+  --accent-strong: #174a83;
+  --on-accent: #f7fbff;
+  --secondary: #3a638d;
+  --secondary-soft: #d6e4f2;
+  --hero-accent: #3f77b5;
+  --hero-secondary: #7fa4ca;
+  --frame: #162d47;
   --focus: var(--ink);
-  --clips-bg: #2a1c14;
-  --clips-ink: #f9efe1;
-  --clips-muted: #d3c0ad;
-  --clips-accent: #f3a17c;
-  --clips-line: rgba(249, 239, 225, 0.18);
-  --clips-surface: #35241a;
-  --lb-bg: #231710;
-  --lb-ink: #f9efe1;
-  --lb-muted: #cfbbaa;
-  --lb-line: rgba(249, 239, 225, 0.18);
-  --lb-surface: #33231a;
+  --clips-bg: #0f2035;
+  --clips-ink: #f2f7fc;
+  --clips-muted: #b9cce0;
+  --clips-accent: #9cc4ee;
+  --clips-line: rgba(242, 247, 252, 0.18);
+  --clips-surface: #172c45;
+  --lb-bg: #0d1c2f;
+  --lb-ink: #f2f7fc;
+  --lb-muted: #b3c7dc;
+  --lb-line: rgba(242, 247, 252, 0.18);
+  --lb-surface: #1a314c;
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --page: 1240px;
@@ -54,22 +54,22 @@
 }
 
 [data-theme="dark"] {
-  --bg: #17100c;
-  --surface: #211711;
-  --surface-2: #2c2018;
-  --surface-3: #3a2a1f;
-  --ink: #f7eddf;
-  --muted: #cdbba8;
-  --line: rgba(247, 237, 223, 0.16);
-  --line-strong: rgba(247, 237, 223, 0.34);
-  --terra: #f09068;
-  --terra-strong: #f7a784;
-  --on-terra: #24140c;
-  --olive: #b5c184;
-  --olive-soft: #2f3622;
-  --hero-terra: #9b4425;
-  --hero-olive: #4f5a31;
-  --frame: #3b291d;
+  --bg: #0d1724;
+  --surface: #132233;
+  --surface-2: #1b2e44;
+  --surface-3: #263e58;
+  --ink: #eef5fc;
+  --muted: #b5c8dc;
+  --line: rgba(238, 245, 252, 0.16);
+  --line-strong: rgba(238, 245, 252, 0.34);
+  --accent: #8ab9ec;
+  --accent-strong: #a9cdf4;
+  --on-accent: #0b1b2e;
+  --secondary: #9cc0e4;
+  --secondary-soft: #1d334b;
+  --hero-accent: #2a5e9a;
+  --hero-secondary: #3f6e9f;
+  --frame: #1f3a57;
   color-scheme: dark;
 }
 
@@ -124,7 +124,7 @@ a {
 }
 
 ::selection {
-  background: var(--olive-soft);
+  background: var(--secondary-soft);
   color: var(--ink);
 }
 
@@ -195,8 +195,8 @@ a {
   width: 36px;
   height: 36px;
   border-radius: 12px 12px 12px 4px;
-  background: var(--terra);
-  color: var(--on-terra);
+  background: var(--accent);
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 800;
@@ -241,8 +241,8 @@ a {
 }
 
 .site-nav a:hover {
-  color: var(--terra);
-  border-bottom-color: var(--terra);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .theme-toggle {
@@ -292,7 +292,7 @@ a {
 
 .hero__kicker {
   margin-bottom: clamp(14px, 2vw, 22px);
-  color: var(--terra);
+  color: var(--accent);
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -301,14 +301,14 @@ a {
 .hero__title {
   margin-left: -0.045em;
   font-family: var(--font-display);
-  font-size: clamp(3.8rem, 10vw, 8rem);
+  font-size: clamp(3.8rem, 8.2vw, 7.5rem);
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.055em;
 }
 
 .hero__accent {
-  color: var(--terra);
+  color: var(--accent);
 }
 
 .hero__lede {
@@ -350,12 +350,12 @@ a {
 }
 
 .btn--primary {
-  background: var(--terra);
-  color: var(--on-terra);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn--primary:hover {
-  background: var(--terra-strong);
+  background: var(--accent-strong);
 }
 
 .btn--ghost {
@@ -378,7 +378,7 @@ a {
 
 .hero__count {
   margin-top: clamp(18px, 2.4vw, 24px);
-  color: var(--olive);
+  color: var(--secondary);
   font-size: 0.85rem;
   font-weight: 700;
 }
@@ -398,23 +398,23 @@ a {
   display: block;
 }
 
-.hero__shape--terra {
+.hero__shape--accent {
   top: 4%;
   right: 2%;
   width: 46%;
   aspect-ratio: 1;
   border-radius: 44px 44px 44px 12px;
-  background: var(--hero-terra);
+  background: var(--hero-accent);
   transform: rotate(8deg);
 }
 
-.hero__shape--olive {
+.hero__shape--secondary {
   bottom: -2%;
   left: 0;
   width: 34%;
   aspect-ratio: 1;
   border-radius: 50% 50% 50% 12px;
-  background: var(--hero-olive);
+  background: var(--hero-secondary);
   transform: rotate(-14deg);
 }
 
@@ -424,7 +424,7 @@ a {
   border: clamp(5px, 0.55vw, 8px) solid var(--frame);
   border-radius: 30px 30px 30px 10px;
   background: var(--frame);
-  box-shadow: 0 24px 46px -26px rgba(43, 28, 19, 0.55);
+  box-shadow: 0 24px 46px -26px rgba(8, 21, 37, 0.55);
 }
 
 .hero-phone img {
@@ -530,7 +530,7 @@ a {
 }
 
 .chapter-nav__num {
-  color: var(--olive);
+  color: var(--secondary);
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 800;
@@ -554,7 +554,7 @@ a {
 
 .group__index {
   padding-top: 6px;
-  color: var(--terra);
+  color: var(--accent);
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 800;
@@ -582,19 +582,19 @@ a {
   align-items: start;
 }
 
-.group--layar-utama .shot-grid {
+.group--main-screens .shot-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(22px, 3.2vw, 40px) clamp(14px, 2vw, 24px);
 }
 
-.group--kamera .shot-grid {
+.group--camera .shot-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 940px;
   gap: clamp(20px, 3vw, 36px);
 }
 
-.group--sistem-integritas .shot-grid,
-.group--media-koneksi .shot-grid {
+.group--system-integrity .shot-grid,
+.group--media-connectivity .shot-grid {
   gap: clamp(18px, 2.6vw, 30px) clamp(11px, 1.6vw, 20px);
 }
 
@@ -621,7 +621,7 @@ a {
   border: 1px solid var(--line);
   border-radius: 22px 22px 22px 8px;
   background: var(--surface-2);
-  box-shadow: 0 12px 24px -18px rgba(43, 28, 19, 0.4);
+  box-shadow: 0 12px 24px -18px rgba(8, 21, 37, 0.4);
   transition: transform 320ms var(--spring), box-shadow 240ms var(--ease), border-color 180ms var(--ease);
 }
 
@@ -635,7 +635,7 @@ a {
 .shot-card:hover .shot-card__frame {
   transform: translateY(-6px) rotate(-0.4deg);
   border-color: var(--line-strong);
-  box-shadow: 0 22px 34px -22px rgba(43, 28, 19, 0.55);
+  box-shadow: 0 22px 34px -22px rgba(8, 21, 37, 0.55);
 }
 
 .shot-card:hover .shot-card__img {
@@ -666,7 +666,7 @@ a {
 
 .shot-card__num {
   flex: none;
-  color: var(--olive);
+  color: var(--secondary);
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-weight: 800;
@@ -675,7 +675,7 @@ a {
 }
 
 .shot-card:hover .shot-card__num {
-  color: var(--terra);
+  color: var(--accent);
 }
 
 .shot-card__title {
@@ -713,7 +713,7 @@ a {
 
 .state--error {
   border-style: solid;
-  border-color: var(--terra);
+  border-color: var(--accent);
 }
 
 .gallery__groups > .state {
@@ -754,7 +754,7 @@ a {
   aspect-ratio: 1920 / 864;
   border: 1px solid var(--clips-line);
   border-radius: 22px 22px 22px 8px;
-  background: rgba(249, 239, 225, 0.08);
+  background: rgba(242, 247, 252, 0.08);
 }
 
 /* clips */
@@ -823,7 +823,7 @@ a {
   overflow: hidden;
   border: 1px solid var(--clips-line);
   border-radius: 26px 26px 26px 8px;
-  background: #17100c;
+  background: #0b192a;
 }
 
 .clip__video {
@@ -831,7 +831,7 @@ a {
   width: 100%;
   height: auto;
   aspect-ratio: 1920 / 864;
-  background: #17100c;
+  background: #0b192a;
   object-fit: contain;
 }
 
@@ -903,7 +903,7 @@ a {
 }
 
 .clip__open:hover {
-  background: rgba(249, 239, 225, 0.1);
+  background: rgba(242, 247, 252, 0.1);
   border-color: var(--clips-ink);
   transform: translateY(-1px);
 }
@@ -953,15 +953,15 @@ a {
   font-size: 0.92rem;
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--olive);
+  text-decoration-color: var(--secondary);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   transition: color 180ms var(--ease), text-decoration-color 180ms var(--ease);
 }
 
 .site-footer__link:hover {
-  color: var(--terra);
-  text-decoration-color: var(--terra);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .lightbox {
@@ -981,7 +981,7 @@ a {
 }
 
 .lightbox::backdrop {
-  background: rgba(23, 16, 12, 0.86);
+  background: rgba(7, 16, 28, 0.86);
 }
 
 .lightbox__panel {
@@ -1064,7 +1064,7 @@ a {
   gap: clamp(6px, 1.4vw, 14px);
   min-height: 0;
   padding: clamp(10px, 1.8vw, 18px) clamp(10px, 2vw, 20px);
-  background: #17100c;
+  background: #0b192a;
 }
 
 .lightbox__canvas {
@@ -1095,7 +1095,7 @@ a {
   max-width: 100%;
   max-height: 100%;
   border-radius: 14px 14px 14px 5px;
-  background: #120c08;
+  background: #091524;
   object-fit: contain;
   opacity: 1;
   transition: opacity 180ms var(--ease), transform 260ms var(--spring);
@@ -1114,7 +1114,7 @@ a {
   max-height: 100%;
   aspect-ratio: 1920 / 864;
   border-radius: 14px 14px 14px 5px;
-  background: #120c08;
+  background: #091524;
   object-fit: contain;
   opacity: 1;
   transition: opacity 180ms var(--ease), transform 260ms var(--spring);
@@ -1270,9 +1270,9 @@ body.lightbox-open {
   }
 
   .shot-grid,
-  .group--kunci-status .shot-grid,
-  .group--sistem-integritas .shot-grid,
-  .group--media-koneksi .shot-grid {
+  .group--lock-status .shot-grid,
+  .group--system-integrity .shot-grid,
+  .group--media-connectivity .shot-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
@@ -1289,18 +1289,18 @@ body.lightbox-open {
 
 @media (max-width: 640px) {
   .shot-grid,
-  .group--layar-utama .shot-grid,
-  .group--kamera .shot-grid,
-  .group--kunci-status .shot-grid,
-  .group--sistem-integritas .shot-grid,
-  .group--media-koneksi .shot-grid {
+  .group--main-screens .shot-grid,
+  .group--camera .shot-grid,
+  .group--lock-status .shot-grid,
+  .group--system-integrity .shot-grid,
+  .group--media-connectivity .shot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: none;
     gap: 22px 12px;
   }
 
-  .group--layar-utama .shot-grid,
-  .group--kamera .shot-grid {
+  .group--main-screens .shot-grid,
+  .group--camera .shot-grid {
     gap: 24px 14px;
   }
 
