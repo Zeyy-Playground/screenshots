@@ -1,0 +1,335 @@
+[
+  {
+    "index": 1,
+    "slug": "01-app-drawer",
+    "source": "IMG_20261225_143451_809.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 122256,
+    "thumb_bytes": 35214
+  },
+  {
+    "index": 2,
+    "slug": "02-home-screen",
+    "source": "IMG_20261225_143451_944.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 36028,
+    "thumb_bytes": 7352
+  },
+  {
+    "index": 3,
+    "slug": "03-refresh-rate",
+    "source": "IMG_20261225_143452_229.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 53304,
+    "thumb_bytes": 15038
+  },
+  {
+    "index": 4,
+    "slug": "04-sidebar",
+    "source": "IMG_20261225_143452_232.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 77260,
+    "thumb_bytes": 21802
+  },
+  {
+    "index": 5,
+    "slug": "05-boot-animation",
+    "source": "IMG_20261225_143452_307.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 37314,
+    "thumb_bytes": 10906
+  },
+  {
+    "index": 6,
+    "slug": "06-android-version",
+    "source": "IMG_20261225_143452_558.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 68798,
+    "thumb_bytes": 20068
+  },
+  {
+    "index": 7,
+    "slug": "07-lock-screen-settings",
+    "source": "IMG_20261225_143452_615.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 84426,
+    "thumb_bytes": 24014
+  },
+  {
+    "index": 8,
+    "slug": "08-quick-settings",
+    "source": "IMG_20261225_143452_625.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 58398,
+    "thumb_bytes": 15348
+  },
+  {
+    "index": 9,
+    "slug": "09-lock-screen",
+    "source": "IMG_20261225_143452_734.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 38232,
+    "thumb_bytes": 8768
+  },
+  {
+    "index": 10,
+    "slug": "10-spoofing",
+    "source": "IMG_20261225_143454_890.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 55586,
+    "thumb_bytes": 15564
+  },
+  {
+    "index": 11,
+    "slug": "11-system",
+    "source": "IMG_20261225_143455_024.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 83060,
+    "thumb_bytes": 22326
+  },
+  {
+    "index": 12,
+    "slug": "12-system-account",
+    "source": "IMG_20261225_143455_283.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 68650,
+    "thumb_bytes": 19582
+  },
+  {
+    "index": 13,
+    "slug": "13-status-bar-clock",
+    "source": "IMG_20261225_143455_383.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 75744,
+    "thumb_bytes": 21486
+  },
+  {
+    "index": 14,
+    "slug": "14-google-about",
+    "source": "IMG_20261225_143455_536.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 77496,
+    "thumb_bytes": 21592
+  },
+  {
+    "index": 15,
+    "slug": "15-special-features",
+    "source": "IMG_20261225_143455_598.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 60086,
+    "thumb_bytes": 16974
+  },
+  {
+    "index": 16,
+    "slug": "16-status-bar-icons",
+    "source": "IMG_20261225_143455_727.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 72664,
+    "thumb_bytes": 19980
+  },
+  {
+    "index": 17,
+    "slug": "17-gestures",
+    "source": "IMG_20261225_143455_781.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 52236,
+    "thumb_bytes": 14798
+  },
+  {
+    "index": 18,
+    "slug": "18-backup-settings",
+    "source": "IMG_20261225_143457_526.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 80840,
+    "thumb_bytes": 22162
+  },
+  {
+    "index": 19,
+    "slug": "19-camera",
+    "source": "IMG_20261225_143457_869.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 147428,
+    "thumb_bytes": 30960
+  },
+  {
+    "index": 20,
+    "slug": "20-camera-live-view",
+    "source": "IMG_20261225_143458_043.jpg",
+    "width": 1742,
+    "height": 2560,
+    "full_bytes": 701010,
+    "thumb_bytes": 69224
+  },
+  {
+    "index": 21,
+    "slug": "21-play-integrity",
+    "source": "IMG_20261225_143458_392.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 69092,
+    "thumb_bytes": 21476
+  },
+  {
+    "index": 22,
+    "slug": "22-camera-settings",
+    "source": "IMG_20261225_143458_459.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 75664,
+    "thumb_bytes": 23268
+  },
+  {
+    "index": 23,
+    "slug": "23-lock-screen-idle",
+    "source": "IMG_20261225_143501_368.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 34232,
+    "thumb_bytes": 9714
+  },
+  {
+    "index": 24,
+    "slug": "24-settings",
+    "source": "IMG_20261225_143501_468.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 83864,
+    "thumb_bytes": 24418
+  },
+  {
+    "index": 25,
+    "slug": "25-quick-settings-media",
+    "source": "IMG_20261225_143501_521.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 66508,
+    "thumb_bytes": 16780
+  },
+  {
+    "index": 26,
+    "slug": "26-now-playing",
+    "source": "IMG_20261225_143501_532.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 116536,
+    "thumb_bytes": 33848
+  },
+  {
+    "index": 27,
+    "slug": "27-sidebar-pinned",
+    "source": "IMG_20261225_143501_617.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 82098,
+    "thumb_bytes": 23304
+  },
+  {
+    "index": 28,
+    "slug": "28-quick-settings-media-compact",
+    "source": "IMG_20261225_143501_665.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 55640,
+    "thumb_bytes": 15990
+  },
+  {
+    "index": 29,
+    "slug": "29-app-volume",
+    "source": "IMG_20261225_143501_761.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 51012,
+    "thumb_bytes": 11186
+  },
+  {
+    "index": 30,
+    "slug": "30-sound-vibration",
+    "source": "IMG_20261225_143501_937.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 77880,
+    "thumb_bytes": 21832
+  },
+  {
+    "index": 31,
+    "slug": "31-security-privacy",
+    "source": "IMG_20261225_143504_034.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 119482,
+    "thumb_bytes": 34580
+  },
+  {
+    "index": 32,
+    "slug": "32-search",
+    "source": "IMG_20261225_143504_120.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 35684,
+    "thumb_bytes": 10284
+  },
+  {
+    "index": 33,
+    "slug": "33-kernel-manager",
+    "source": "IMG_20261225_143504_136.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 49658,
+    "thumb_bytes": 14752
+  },
+  {
+    "index": 34,
+    "slug": "34-quick-settings-data",
+    "source": "IMG_20261225_143504_382.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 43488,
+    "thumb_bytes": 10566
+  },
+  {
+    "index": 35,
+    "slug": "35-now-playing-settings",
+    "source": "IMG_20261225_143504_479.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 84692,
+    "thumb_bytes": 23680
+  },
+  {
+    "index": 36,
+    "slug": "36-now-playing-idle",
+    "source": "IMG_20261225_143504_540.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 26402,
+    "thumb_bytes": 7224
+  },
+  {
+    "index": 37,
+    "slug": "37-quick-settings-network",
+    "source": "IMG_20261225_143504_939.jpg",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 74974,
+    "thumb_bytes": 21594
+  }
+]

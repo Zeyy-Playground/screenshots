@@ -1,0 +1,68 @@
+[
+  {
+    "clip": 1,
+    "slug": "01-gamespace-launcher",
+    "source": "video_2026-12-25_14-05-13 (2).mp4",
+    "source_bytes": 10205351,
+    "video": "assets/video/01-gamespace-launcher.mp4",
+    "poster": "assets/posters/01-gamespace-launcher.webp",
+    "poster_time": 2.2,
+    "poster_bytes": 26416,
+    "transcode": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 864,
+      "pix_fmt": "yuv420p",
+      "fps": "30",
+      "frames": 292,
+      "video_duration": 9.733333333333333,
+      "duration": 9.73,
+      "bytes": 1554054,
+      "bit_rate": 1277000,
+      "tags": {
+        "\u00a9too": [
+          "Lavf63.1.102"
+        ]
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": "stereo",
+        "sample_rate": 44100
+      }
+    }
+  },
+  {
+    "clip": 2,
+    "slug": "02-game-lobby",
+    "source": "video_2026-12-25_14-37-42.mp4",
+    "source_bytes": 56117095,
+    "video": "assets/video/02-game-lobby.mp4",
+    "poster": "assets/posters/02-game-lobby.webp",
+    "poster_time": 14.2,
+    "poster_bytes": 70458,
+    "transcode": {
+      "codec": "h264",
+      "profile": "High",
+      "width": 1920,
+      "height": 864,
+      "pix_fmt": "yuv420p",
+      "fps": "30",
+      "frames": 1338,
+      "video_duration": 44.6,
+      "duration": 44.6,
+      "bytes": 12187396,
+      "bit_rate": 2186000,
+      "tags": {
+        "\u00a9too": [
+          "Lavf63.1.102"
+        ]
+      },
+      "audio": {
+        "codec": "aac",
+        "channels": "stereo",
+        "sample_rate": 44100
+      }
+    }
+  }
+]
