@@ -55,9 +55,13 @@ SLUGS = [
     "35-now-playing-settings",
     "36-now-playing-idle",
     "37-quick-settings-network",
+    "38-home-settings",
+    "39-service-settings",
+    "40-at-a-glance",
 ]
 
 THUMB_W, THUMB_H = 432, 912
+FULL_MAX_EDGE = 2560
 
 
 def find_font(medium: bool) -> str:
@@ -119,6 +123,16 @@ def redact(img: Image.Image, index: int, regular_font: str, medium_font: str) ->
         draw_ink_text(img, "Redacted", regular_font, 36, 139, 1550, (182, 184, 183))
 
 
+def fit_long_edge(img: Image.Image, max_edge: int) -> Image.Image:
+    """Downscale the full screenshot when its longest side exceeds max_edge."""
+    w, h = img.size
+    if max(w, h) <= max_edge:
+        return img
+    scale = max_edge / max(w, h)
+    size = (max(1, round(w * scale)), max(1, round(h * scale)))
+    return img.resize(size, Image.Resampling.LANCZOS)
+
+
 def make_thumb(img: Image.Image) -> Image.Image:
     w, h = img.size
     target = THUMB_W / THUMB_H
@@ -140,9 +154,9 @@ def main() -> None:
     args = parser.parse_args()
 
     source = Path(args.source)
-    files = sorted(p for p in source.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg"})
+    files = sorted(p for p in source.iterdir() if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if len(files) != len(SLUGS):
-        raise SystemExit(f"Expected {len(SLUGS)} JPG files, found {len(files)} in {source}")
+        raise SystemExit(f"Expected {len(SLUGS)} image files, found {len(files)} in {source}")
 
     full_dir = ROOT / "assets" / "images"
     thumb_dir = ROOT / "assets" / "thumbs"
@@ -157,6 +171,7 @@ def main() -> None:
         with Image.open(path) as raw:
             img = raw.convert("RGB")
         redact(img, index, regular_font, medium_font)
+        img = fit_long_edge(img, FULL_MAX_EDGE)
         full_path = full_dir / f"{slug}.webp"
         img.save(full_path, "WEBP", quality=90, method=6)
         thumb = make_thumb(img)

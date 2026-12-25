@@ -331,5 +331,32 @@
     "height": 2560,
     "full_bytes": 74974,
     "thumb_bytes": 21594
+  },
+  {
+    "index": 38,
+    "slug": "38-home-settings",
+    "source": "Screenshot_20261225-202158_Trebuchet.png",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 115756,
+    "thumb_bytes": 30686
+  },
+  {
+    "index": 39,
+    "slug": "39-service-settings",
+    "source": "Screenshot_20261225-202207_Settings.png",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 56910,
+    "thumb_bytes": 14722
+  },
+  {
+    "index": 40,
+    "slug": "40-at-a-glance",
+    "source": "Screenshot_20261225-202213_Trebuchet.png",
+    "width": 1152,
+    "height": 2560,
+    "full_bytes": 77578,
+    "thumb_bytes": 20538
   }
 ]
