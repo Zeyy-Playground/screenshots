@@ -1371,8 +1371,18 @@ body.lightbox-open {
   }
 }
 
+@keyframes hero-phone-float {
+  from {
+    transform: translateY(0) rotate(1.5deg);
+  }
+  to {
+    transform: translateY(-10px) rotate(2.6deg);
+  }
+}
+
 .hero.is-offscreen .hero-bit__drift,
-.hero.is-offscreen .hero__shape::before {
+.hero.is-offscreen .hero__shape::before,
+.hero.is-offscreen .hero-phone--main {
   animation-play-state: paused;
 }
 
@@ -1449,7 +1459,9 @@ body.lightbox-open {
 }
 
 .hero-phone--main {
-  animation: phone-main-in 820ms var(--spring) 60ms both;
+  animation:
+    phone-main-in 820ms var(--spring) 60ms both,
+    hero-phone-float 5.2s ease-in-out 900ms infinite alternate;
 }
 
 .hero-phone--front {
