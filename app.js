@@ -1294,3 +1294,71 @@
     });
   }
 })();
+
+(function () {
+  "use strict";
+
+  var hero = document.querySelector("[data-hero]");
+  if (!hero) {
+    return;
+  }
+  var shapes = Array.prototype.slice.call(hero.querySelectorAll(".hero__shape"));
+  if (!shapes.length) {
+    return;
+  }
+
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduced = !!(reduceQuery && reduceQuery.matches);
+  var NEAR_DISTANCE = 90;
+
+  function clearNear() {
+    shapes.forEach(function (shape) {
+      shape.classList.remove("is-near");
+    });
+  }
+
+  function updateNear(clientX, clientY) {
+    if (reduced) {
+      return;
+    }
+    shapes.forEach(function (shape) {
+      var rect = shape.getBoundingClientRect();
+      var dx = Math.max(rect.left - clientX, 0, clientX - rect.right);
+      var dy = Math.max(rect.top - clientY, 0, clientY - rect.bottom);
+      var distance = Math.sqrt(dx * dx + dy * dy);
+      shape.classList.toggle("is-near", distance <= NEAR_DISTANCE);
+    });
+  }
+
+  hero.addEventListener("pointermove", function (event) {
+    updateNear(event.clientX, event.clientY);
+  }, { passive: true });
+
+  hero.addEventListener("pointerdown", function (event) {
+    updateNear(event.clientX, event.clientY);
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", clearNear);
+
+  window.addEventListener("pointerup", function (event) {
+    if (event.pointerType !== "mouse") {
+      clearNear();
+    }
+  }, { passive: true });
+
+  window.addEventListener("pointercancel", clearNear, { passive: true });
+
+  if (reduceQuery) {
+    var onReduceChange = function (event) {
+      reduced = event.matches;
+      if (reduced) {
+        clearNear();
+      }
+    };
+    if (typeof reduceQuery.addEventListener === "function") {
+      reduceQuery.addEventListener("change", onReduceChange);
+    } else if (typeof reduceQuery.addListener === "function") {
+      reduceQuery.addListener(onReduceChange);
+    }
+  }
+})();

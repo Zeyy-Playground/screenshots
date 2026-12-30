@@ -293,6 +293,7 @@ a {
 .hero {
   position: relative;
   isolation: isolate;
+  overflow-x: clip;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
@@ -543,6 +544,18 @@ a {
   z-index: 0;
   display: block;
   pointer-events: none;
+  transform: scale(1);
+  transition: transform 480ms var(--spring);
+  will-change: transform;
+}
+
+.hero__shape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: rotate(var(--shape-rot));
+  will-change: transform, border-radius;
 }
 
 .hero__shape--accent {
@@ -550,12 +563,13 @@ a {
   right: 2%;
   width: 46%;
   aspect-ratio: 1;
+  --shape-rot: 8deg;
+}
+
+.hero__shape--accent::before {
   border-radius: 44px 44px 44px 12px;
   background: var(--hero-accent);
-  --shape-rot: 8deg;
-  transform: rotate(var(--shape-rot));
-  animation: hero-shape-a 10.5s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: hero-shape-a 8s ease-in-out -1.2s infinite;
 }
 
 .hero__shape--secondary {
@@ -563,12 +577,17 @@ a {
   left: 0;
   width: 34%;
   aspect-ratio: 1;
+  --shape-rot: -14deg;
+}
+
+.hero__shape--secondary::before {
   border-radius: 50% 50% 50% 12px;
   background: var(--hero-secondary);
-  --shape-rot: -14deg;
-  transform: rotate(var(--shape-rot));
-  animation: hero-shape-b 12.5s ease-in-out infinite alternate;
-  will-change: transform;
+  animation: hero-shape-b 6.8s ease-in-out -3.5s infinite;
+}
+
+.hero__shape.is-near {
+  transform: scale(1.09);
 }
 
 .hero-phone {
@@ -1329,25 +1348,31 @@ body.lightbox-open {
 }
 
 @keyframes hero-shape-a {
-  from {
-    transform: rotate(var(--shape-rot)) translate3d(0, 0, 0) scale(1);
+  0%,
+  100% {
+    transform: translate3d(-12px, -10px, 0) rotate(8deg) scale(1);
+    border-radius: 44px 44px 44px 12px;
   }
-  to {
-    transform: rotate(calc(var(--shape-rot) - 5deg)) translate3d(-10px, 8px, 0) scale(1.04);
+  50% {
+    transform: translate3d(14px, 18px, 0) rotate(-8deg) scale(1.03);
+    border-radius: 24px 58px 30px 48px;
   }
 }
 
 @keyframes hero-shape-b {
-  from {
-    transform: rotate(var(--shape-rot)) translate3d(0, 0, 0) scale(1);
+  0%,
+  100% {
+    transform: translate3d(12px, 10px, 0) rotate(-14deg) scale(1);
+    border-radius: 50% 50% 50% 12px;
   }
-  to {
-    transform: rotate(calc(var(--shape-rot) + 6deg)) translate3d(9px, -9px, 0) scale(1.05);
+  50% {
+    transform: translate3d(-16px, -18px, 0) rotate(2deg) scale(1.04);
+    border-radius: 34% 66% 42% 58%;
   }
 }
 
 .hero.is-offscreen .hero-bit__drift,
-.hero.is-offscreen .hero__shape {
+.hero.is-offscreen .hero__shape::before {
   animation-play-state: paused;
 }
 
