@@ -786,3 +786,511 @@
 
   loadMedia();
 })();
+
+(function () {
+  "use strict";
+
+  var hero = document.querySelector("[data-hero]");
+  if (!hero) {
+    return;
+  }
+  var backdrop = hero.querySelector(".hero__backdrop");
+  if (!backdrop) {
+    return;
+  }
+  var bitEls = Array.prototype.slice.call(backdrop.querySelectorAll(".hero-bit"));
+  if (!bitEls.length) {
+    return;
+  }
+
+  var reduceQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduced = !!(reduceQuery && reduceQuery.matches);
+  var heroVisible = true;
+  var states = [];
+  var activeDrag = null;
+  var pointer = { x: 0, y: 0, active: false };
+  var rafId = 0;
+  var lastFrame = 0;
+  var heroW = 1;
+  var heroH = 1;
+
+  var PUSH_RADIUS = 120;
+  var PUSH_ACCEL = 2800;
+  var SPRING_K = 24;
+  var SPRING_C = 5.8;
+  var COAST_FRICTION = 1.8;
+  var COAST_STOP = 45;
+  var BOUNCE = 0.7;
+  var MAX_SPEED = 1700;
+  var SETTLE_EPS = 0.35;
+
+  function nowMs() {
+    return window.performance && performance.now ? performance.now() : Date.now();
+  }
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function resetState(state) {
+    state.x = state.homeX;
+    state.y = state.homeY;
+    state.vx = 0;
+    state.vy = 0;
+    state.mode = "idle";
+    state.bit.classList.remove("is-dragging");
+    state.bit.style.transform = "";
+  }
+
+  function setTransform(state) {
+    var ox = state.x - state.homeX;
+    var oy = state.y - state.homeY;
+    state.bit.style.transform =
+      "translate3d(" + ox.toFixed(2) + "px," + oy.toFixed(2) + "px,0)";
+  }
+
+  function measure() {
+    if (activeDrag) {
+      var drag = activeDrag;
+      activeDrag = null;
+      drag.state.bit.classList.remove("is-dragging");
+      try {
+        if (drag.state.bit.hasPointerCapture && drag.state.bit.hasPointerCapture(drag.pointerId)) {
+          drag.state.bit.releasePointerCapture(drag.pointerId);
+        }
+      } catch (error) {}
+    }
+
+    heroW = backdrop.clientWidth || 1;
+    heroH = backdrop.clientHeight || 1;
+    var backdropRect = backdrop.getBoundingClientRect();
+
+    states.forEach(function (state) {
+      state.bit.style.transform = "";
+      state.bit.classList.remove("is-dragging");
+      var rect = state.bit.getBoundingClientRect();
+      state.w = rect.width || state.bit.offsetWidth || 48;
+      state.h = rect.height || state.bit.offsetHeight || 48;
+      state.x = state.homeX = rect.left - backdropRect.left;
+      state.y = state.homeY = rect.top - backdropRect.top;
+      state.maxX = Math.max(0, heroW - state.w);
+      state.maxY = Math.max(0, heroH - state.h);
+      state.vx = 0;
+      state.vy = 0;
+      state.mode = "idle";
+    });
+    lastFrame = 0;
+  }
+
+  function localPoint(event) {
+    var rect = backdrop.getBoundingClientRect();
+    return {
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top
+    };
+  }
+
+  function startLoop() {
+    if (rafId || reduced || !heroVisible || !window.requestAnimationFrame) {
+      return;
+    }
+    rafId = window.requestAnimationFrame(frame);
+  }
+
+  function frame(timestamp) {
+    rafId = 0;
+    if (reduced || !heroVisible) {
+      return;
+    }
+
+    if (!lastFrame) {
+      lastFrame = timestamp;
+    }
+    var dt = Math.min(Math.max((timestamp - lastFrame) / 1000, 0.001), 0.033);
+    lastFrame = timestamp;
+    var busy = false;
+
+    for (var i = 0; i < states.length; i += 1) {
+      var state = states[i];
+      if (state.mode === "drag") {
+        busy = true;
+        continue;
+      }
+
+      var ax = 0;
+      var ay = 0;
+      var near = false;
+      var cx = state.x + state.w / 2;
+      var cy = state.y + state.h / 2;
+
+      if (pointer.active && state.mode === "idle") {
+        var pdx = cx - pointer.x;
+        var pdy = cy - pointer.y;
+        var pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+        if (pdist < PUSH_RADIUS) {
+          near = true;
+          if (pdist > 0.5) {
+            var falloff = 1 - pdist / PUSH_RADIUS;
+            var push = falloff * falloff * PUSH_ACCEL;
+            ax += (pdx / pdist) * push;
+            ay += (pdy / pdist) * push;
+          } else {
+            var angle = i * 1.7 + 0.6;
+            ax += Math.cos(angle) * PUSH_ACCEL;
+            ay += Math.sin(angle) * PUSH_ACCEL;
+          }
+        }
+      }
+
+      if (state.mode === "coast") {
+        var damping = Math.exp(-COAST_FRICTION * dt);
+        state.vx *= damping;
+        state.vy *= damping;
+        if (Math.sqrt(state.vx * state.vx + state.vy * state.vy) < COAST_STOP) {
+          state.mode = "spring";
+        }
+      } else {
+        var homeDx = state.homeX - state.x;
+        var homeDy = state.homeY - state.y;
+        var displaced =
+          Math.abs(homeDx) > 0.01 ||
+          Math.abs(homeDy) > 0.01 ||
+          Math.abs(state.vx) > 0.01 ||
+          Math.abs(state.vy) > 0.01;
+        if (displaced || near) {
+          ax += homeDx * SPRING_K - state.vx * SPRING_C;
+          ay += homeDy * SPRING_K - state.vy * SPRING_C;
+        }
+      }
+
+      state.vx += ax * dt;
+      state.vy += ay * dt;
+
+      var speed = Math.sqrt(state.vx * state.vx + state.vy * state.vy);
+      if (speed > MAX_SPEED) {
+        var speedScale = MAX_SPEED / speed;
+        state.vx *= speedScale;
+        state.vy *= speedScale;
+      }
+
+      state.x += state.vx * dt;
+      state.y += state.vy * dt;
+
+      var edgeRestitution = state.mode === "coast" ? BOUNCE : 0.45;
+      if (state.x < 0) {
+        state.x = 0;
+        if (state.vx < 0) {
+          state.vx = -state.vx * edgeRestitution;
+        }
+      } else if (state.x > state.maxX) {
+        state.x = state.maxX;
+        if (state.vx > 0) {
+          state.vx = -state.vx * edgeRestitution;
+        }
+      }
+      if (state.y < 0) {
+        state.y = 0;
+        if (state.vy < 0) {
+          state.vy = -state.vy * edgeRestitution;
+        }
+      } else if (state.y > state.maxY) {
+        state.y = state.maxY;
+        if (state.vy > 0) {
+          state.vy = -state.vy * edgeRestitution;
+        }
+      }
+
+      homeDx = state.homeX - state.x;
+      homeDy = state.homeY - state.y;
+      speed = Math.sqrt(state.vx * state.vx + state.vy * state.vy);
+
+      if (
+        Math.abs(homeDx) < SETTLE_EPS &&
+        Math.abs(homeDy) < SETTLE_EPS &&
+        speed < 6 &&
+        !near
+      ) {
+        resetState(state);
+        continue;
+      }
+
+      setTransform(state);
+      busy = true;
+    }
+
+    if (busy) {
+      startLoop();
+    } else {
+      lastFrame = 0;
+    }
+  }
+
+  function releaseDrag(event, cancelled) {
+    if (!activeDrag || event.pointerId !== activeDrag.pointerId) {
+      return;
+    }
+    var drag = activeDrag;
+    activeDrag = null;
+    var state = drag.state;
+    state.bit.classList.remove("is-dragging");
+    try {
+      if (state.bit.hasPointerCapture && state.bit.hasPointerCapture(drag.pointerId)) {
+        state.bit.releasePointerCapture(drag.pointerId);
+      }
+    } catch (error) {}
+
+    var rect = hero.getBoundingClientRect();
+    if (
+      event.pointerType !== "mouse" ||
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    ) {
+      pointer.active = false;
+    }
+
+    if (reduced) {
+      resetState(state);
+      return;
+    }
+
+    if (cancelled) {
+      state.vx = 0;
+      state.vy = 0;
+    } else {
+      var idleAge = (nowMs() - drag.lastMoveTime) / 1000;
+      if (idleAge > 0.08) {
+        var holdDecay = Math.max(0, 1 - (idleAge - 0.08) / 0.12);
+        state.vx *= holdDecay;
+        state.vy *= holdDecay;
+      }
+    }
+
+    var speed = Math.sqrt(state.vx * state.vx + state.vy * state.vy);
+    if (!cancelled && speed > MAX_SPEED) {
+      var scale = MAX_SPEED / speed;
+      state.vx *= scale;
+      state.vy *= scale;
+      speed = MAX_SPEED;
+    }
+
+    if (!cancelled && speed > 40) {
+      state.mode = "coast";
+    } else if (
+      Math.abs(state.x - state.homeX) > SETTLE_EPS ||
+      Math.abs(state.y - state.homeY) > SETTLE_EPS
+    ) {
+      state.vx = 0;
+      state.vy = 0;
+      state.mode = "spring";
+    } else {
+      resetState(state);
+    }
+
+    startLoop();
+  }
+
+  function beginDrag(state, event) {
+    if (reduced || activeDrag) {
+      return;
+    }
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+
+    var p = localPoint(event);
+    activeDrag = {
+      state: state,
+      pointerId: event.pointerId,
+      grabX: p.x - state.x,
+      grabY: p.y - state.y,
+      prevX: p.x,
+      prevY: p.y,
+      lastTime: nowMs(),
+      lastMoveTime: nowMs(),
+      vx: 0,
+      vy: 0
+    };
+    state.mode = "drag";
+    state.vx = 0;
+    state.vy = 0;
+    state.bit.classList.add("is-dragging");
+    pointer.x = p.x;
+    pointer.y = p.y;
+    pointer.active = true;
+    try {
+      state.bit.setPointerCapture(event.pointerId);
+    } catch (error) {}
+    startLoop();
+  }
+
+  bitEls.forEach(function (bit) {
+    var state = {
+      bit: bit,
+      x: 0,
+      y: 0,
+      homeX: 0,
+      homeY: 0,
+      w: 0,
+      h: 0,
+      maxX: 0,
+      maxY: 0,
+      vx: 0,
+      vy: 0,
+      mode: "idle"
+    };
+    states.push(state);
+    bit.addEventListener("pointerdown", function (event) {
+      beginDrag(state, event);
+    }, { passive: false });
+    bit.addEventListener("lostpointercapture", function (event) {
+      releaseDrag(event, false);
+    });
+  });
+
+  hero.addEventListener("pointermove", function (event) {
+    if (reduced) {
+      return;
+    }
+    var p = localPoint(event);
+    pointer.x = p.x;
+    pointer.y = p.y;
+    pointer.active = true;
+    startLoop();
+  }, { passive: true });
+
+  hero.addEventListener("pointerdown", function (event) {
+    if (reduced) {
+      return;
+    }
+    var p = localPoint(event);
+    pointer.x = p.x;
+    pointer.y = p.y;
+    pointer.active = true;
+    startLoop();
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", function () {
+    if (reduced || activeDrag) {
+      return;
+    }
+    pointer.active = false;
+    startLoop();
+  });
+
+  window.addEventListener("pointermove", function (event) {
+    if (reduced || !activeDrag || event.pointerId !== activeDrag.pointerId) {
+      return;
+    }
+    event.preventDefault();
+    var p = localPoint(event);
+    var time = nowMs();
+    var dt = Math.max((time - activeDrag.lastTime) / 1000, 0.001);
+    var instVx = (p.x - activeDrag.prevX) / dt;
+    var instVy = (p.y - activeDrag.prevY) / dt;
+    activeDrag.vx = activeDrag.vx * 0.55 + instVx * 0.45;
+    activeDrag.vy = activeDrag.vy * 0.55 + instVy * 0.45;
+    activeDrag.prevX = p.x;
+    activeDrag.prevY = p.y;
+    activeDrag.lastTime = time;
+    activeDrag.lastMoveTime = time;
+
+    var state = activeDrag.state;
+    state.x = clamp(p.x - activeDrag.grabX, 0, state.maxX);
+    state.y = clamp(p.y - activeDrag.grabY, 0, state.maxY);
+    state.vx = activeDrag.vx;
+    state.vy = activeDrag.vy;
+    setTransform(state);
+
+    pointer.x = p.x;
+    pointer.y = p.y;
+    pointer.active = true;
+    startLoop();
+  }, { passive: false });
+
+  window.addEventListener("pointerup", function (event) {
+    releaseDrag(event, false);
+  });
+
+  window.addEventListener("pointercancel", function (event) {
+    releaseDrag(event, true);
+  });
+
+  window.addEventListener("resize", function () {
+    measure();
+  }, { passive: true });
+
+  function handleMotionPreference() {
+    hero.classList.toggle("is-interactive", !reduced);
+    if (reduced) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastFrame = 0;
+      if (activeDrag) {
+        var drag = activeDrag;
+        activeDrag = null;
+        drag.state.bit.classList.remove("is-dragging");
+        try {
+          if (drag.state.bit.hasPointerCapture && drag.state.bit.hasPointerCapture(drag.pointerId)) {
+            drag.state.bit.releasePointerCapture(drag.pointerId);
+          }
+        } catch (error) {}
+      }
+      pointer.active = false;
+      states.forEach(resetState);
+    } else {
+      measure();
+    }
+  }
+
+  if (reduceQuery) {
+    var onReduceChange = function (event) {
+      reduced = event.matches;
+      handleMotionPreference();
+    };
+    if (typeof reduceQuery.addEventListener === "function") {
+      reduceQuery.addEventListener("change", onReduceChange);
+    } else if (typeof reduceQuery.addListener === "function") {
+      reduceQuery.addListener(onReduceChange);
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      heroVisible = !!(entry && entry.isIntersecting);
+      hero.classList.toggle("is-offscreen", !heroVisible);
+      if (!heroVisible) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        lastFrame = 0;
+        pointer.active = false;
+      } else {
+        lastFrame = 0;
+        startLoop();
+      }
+    }, { threshold: 0.01 });
+    observer.observe(hero);
+  }
+
+  measure();
+  handleMotionPreference();
+  window.addEventListener("load", function () {
+    if (!activeDrag) {
+      measure();
+    }
+  });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      if (!activeDrag) {
+        measure();
+      }
+    });
+  }
+})();

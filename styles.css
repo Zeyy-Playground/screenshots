@@ -30,6 +30,7 @@
   --secondary-soft: #d6e4f2;
   --hero-accent: #3f77b5;
   --hero-secondary: #7fa4ca;
+  --hero-bit-opacity: 0.34;
   --frame: #162d47;
   --focus: var(--ink);
   --clips-bg: #0f2035;
@@ -69,6 +70,7 @@
   --secondary-soft: #1d334b;
   --hero-accent: #2a5e9a;
   --hero-secondary: #3f6e9f;
+  --hero-bit-opacity: 0.32;
   --frame: #1f3a57;
   color-scheme: dark;
 }
@@ -126,6 +128,14 @@ a {
 ::selection {
   background: var(--secondary-soft);
   color: var(--ink);
+}
+
+.hero-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .visually-hidden {
@@ -281,6 +291,8 @@ a {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   align-items: center;
@@ -288,6 +300,137 @@ a {
   max-width: var(--page);
   margin: 0 auto;
   padding: clamp(40px, 6vw, 84px) var(--gutter) clamp(56px, 8vw, 104px);
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-bit {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  color: var(--accent);
+  opacity: var(--hero-bit-opacity);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.hero.is-interactive .hero-bit {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.hero.is-interactive .hero-bit::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+.hero.is-interactive .hero-bit.is-dragging {
+  cursor: grabbing;
+}
+
+.hero-bit--clover,
+.hero-bit--sunny {
+  color: var(--hero-accent);
+}
+
+.hero-bit--flower,
+.hero-bit--wallpaper,
+.hero-bit--battery {
+  color: var(--hero-secondary);
+}
+
+.hero-bit--cookie {
+  --x: 1%;
+  --y: 7%;
+  --size: clamp(46px, 5vw, 64px);
+}
+
+.hero-bit--clover {
+  --x: 45.5%;
+  --y: 4%;
+  --size: clamp(38px, 4vw, 50px);
+}
+
+.hero-bit--flower {
+  --x: 90.5%;
+  --y: 10%;
+  --size: clamp(44px, 4.6vw, 58px);
+}
+
+.hero-bit--pill {
+  --x: 92%;
+  --y: 79%;
+  --size: clamp(42px, 4.4vw, 54px);
+}
+
+.hero-bit--sunny {
+  --x: 84%;
+  --y: 85%;
+  --size: clamp(46px, 4.8vw, 60px);
+}
+
+.hero-bit--settings {
+  --x: 4.5%;
+  --y: 82%;
+  --size: clamp(36px, 3.8vw, 46px);
+}
+
+.hero-bit--music {
+  --x: 38%;
+  --y: 88%;
+  --size: clamp(40px, 4.2vw, 50px);
+}
+
+.hero-bit--wallpaper {
+  --x: 93.5%;
+  --y: 44%;
+  --size: clamp(38px, 4vw, 48px);
+}
+
+.hero-bit--battery {
+  --x: 47%;
+  --y: 34%;
+  --size: clamp(34px, 3.6vw, 42px);
+}
+
+.hero-bit--android {
+  --x: 47.5%;
+  --y: 62%;
+  --size: clamp(38px, 3.8vw, 46px);
+}
+
+.hero-bit__drift {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  animation: hero-drift var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform;
+}
+
+.hero-bit svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
 .hero__kicker {
@@ -385,17 +528,21 @@ a {
 
 .hero__stage {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   width: 100%;
   max-width: 560px;
   aspect-ratio: 0.95 / 1;
   max-height: 570px;
   margin-inline: auto;
+  pointer-events: none;
 }
 
 .hero__shape {
   position: absolute;
+  z-index: 0;
   display: block;
+  pointer-events: none;
 }
 
 .hero__shape--accent {
@@ -405,7 +552,10 @@ a {
   aspect-ratio: 1;
   border-radius: 44px 44px 44px 12px;
   background: var(--hero-accent);
-  transform: rotate(8deg);
+  --shape-rot: 8deg;
+  transform: rotate(var(--shape-rot));
+  animation: hero-shape-a 10.5s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero__shape--secondary {
@@ -415,7 +565,10 @@ a {
   aspect-ratio: 1;
   border-radius: 50% 50% 50% 12px;
   background: var(--hero-secondary);
-  transform: rotate(-14deg);
+  --shape-rot: -14deg;
+  transform: rotate(var(--shape-rot));
+  animation: hero-shape-b 12.5s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-phone {
@@ -425,6 +578,7 @@ a {
   border-radius: 30px 30px 30px 10px;
   background: var(--frame);
   box-shadow: 0 24px 46px -26px rgba(8, 21, 37, 0.55);
+  pointer-events: none;
 }
 
 .hero-phone img {
@@ -1165,6 +1319,38 @@ body.lightbox-open {
   overflow: hidden;
 }
 
+@keyframes hero-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)) scale(1);
+  }
+  to {
+    transform: translate3d(0, var(--drift, -10px), 0) rotate(calc(var(--r, 0deg) + 10deg)) scale(1.06);
+  }
+}
+
+@keyframes hero-shape-a {
+  from {
+    transform: rotate(var(--shape-rot)) translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: rotate(calc(var(--shape-rot) - 5deg)) translate3d(-10px, 8px, 0) scale(1.04);
+  }
+}
+
+@keyframes hero-shape-b {
+  from {
+    transform: rotate(var(--shape-rot)) translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: rotate(calc(var(--shape-rot) + 6deg)) translate3d(9px, -9px, 0) scale(1.05);
+  }
+}
+
+.hero.is-offscreen .hero-bit__drift,
+.hero.is-offscreen .hero__shape {
+  animation-play-state: paused;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -1261,6 +1447,66 @@ body.lightbox-open {
     margin-top: 4px;
   }
 
+  .hero-bit--cookie {
+    --x: 2%;
+    --y: 2px;
+    --size: 42px;
+  }
+
+  .hero-bit--clover {
+    --x: 88%;
+    --y: 2px;
+    --size: 38px;
+  }
+
+  .hero-bit--flower {
+    --x: 90%;
+    --y: 48%;
+    --size: 44px;
+  }
+
+  .hero-bit--pill {
+    --x: 91%;
+    --y: 78%;
+    --size: 42px;
+  }
+
+  .hero-bit--sunny {
+    --x: 3%;
+    --y: 84%;
+    --size: 44px;
+  }
+
+  .hero-bit--settings {
+    --x: 3%;
+    --y: 52%;
+    --size: 38px;
+  }
+
+  .hero-bit--music {
+    --x: 2%;
+    --y: 66%;
+    --size: 40px;
+  }
+
+  .hero-bit--wallpaper {
+    --x: 92%;
+    --y: 63%;
+    --size: 40px;
+  }
+
+  .hero-bit--battery {
+    --x: 88%;
+    --y: 92%;
+    --size: 38px;
+  }
+
+  .hero-bit--android {
+    --x: 89%;
+    --y: 35%;
+    --size: 40px;
+  }
+
   .clips__head {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1282,6 +1528,94 @@ body.lightbox-open {
 }
 
 @media (max-width: 760px) {
+  .hero-bit {
+    opacity: 0.42;
+  }
+
+  .hero.is-interactive .hero-bit::before {
+    inset: -10px;
+  }
+
+  .hero-bit--cookie {
+    left: 2%;
+    right: auto;
+    top: 2px;
+    bottom: auto;
+    --size: 30px;
+  }
+
+  .hero-bit--clover {
+    left: auto;
+    right: 4%;
+    top: 2px;
+    bottom: auto;
+    --size: 30px;
+  }
+
+  .hero-bit--flower {
+    left: auto;
+    right: 5%;
+    top: 13%;
+    bottom: auto;
+    --size: 34px;
+  }
+
+  .hero-bit--pill {
+    left: auto;
+    right: 5%;
+    top: 28%;
+    bottom: auto;
+    --size: 34px;
+  }
+
+  .hero-bit--settings {
+    left: auto;
+    right: 5%;
+    top: 38%;
+    bottom: auto;
+    --size: 32px;
+  }
+
+  .hero-bit--wallpaper {
+    left: 20%;
+    right: auto;
+    top: 44%;
+    bottom: auto;
+    --size: 36px;
+  }
+
+  .hero-bit--sunny {
+    left: auto;
+    right: 5%;
+    top: auto;
+    bottom: 9%;
+    --size: 36px;
+  }
+
+  .hero-bit--music {
+    left: 27%;
+    right: auto;
+    top: auto;
+    bottom: 1%;
+    --size: 34px;
+  }
+
+  .hero-bit--battery {
+    left: 45%;
+    right: auto;
+    top: auto;
+    bottom: 12%;
+    --size: 36px;
+  }
+
+  .hero-bit--android {
+    left: auto;
+    right: 28%;
+    top: auto;
+    bottom: 1%;
+    --size: 34px;
+  }
+
   .clips__list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1426,6 +1760,10 @@ body.lightbox-open {
     animation: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-bit {
+    transform: none !important;
   }
 
   .btn:hover,

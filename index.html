@@ -29,6 +29,90 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <svg class="hero-sprite" aria-hidden="true" focusable="false">
+    <symbol id="m3-cookie" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M32 6a26 26 0 1 0 26 26c0-1.8-.2-3.6-.6-5.3-4 .3-7.6-2-8.9-5.6-.6-1.6-.8-3.2-.5-4.8a7.7 7.7 0 0 1-6.3-4.2A26 26 0 0 0 32 6Z"/>
+      <g fill="var(--bg)">
+        <circle cx="23" cy="23" r="3.2"/>
+        <circle cx="38" cy="26" r="2.6"/>
+        <circle cx="20" cy="38" r="2.7"/>
+        <circle cx="33" cy="42" r="3.4"/>
+        <circle cx="43" cy="36" r="2.1"/>
+      </g>
+    </symbol>
+    <symbol id="m3-clover" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <circle cx="32" cy="19" r="13.5"/>
+        <circle cx="45" cy="32" r="13.5"/>
+        <circle cx="32" cy="45" r="13.5"/>
+        <circle cx="19" cy="32" r="13.5"/>
+        <circle cx="32" cy="32" r="6.5"/>
+      </g>
+      <circle cx="32" cy="32" r="6.5" fill="var(--bg)"/>
+    </symbol>
+    <symbol id="m3-flower" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <circle cx="32" cy="16" r="10"/>
+        <circle cx="45.9" cy="24" r="10"/>
+        <circle cx="45.9" cy="40" r="10"/>
+        <circle cx="32" cy="48" r="10"/>
+        <circle cx="18.1" cy="40" r="10"/>
+        <circle cx="18.1" cy="24" r="10"/>
+      </g>
+      <circle cx="32" cy="32" r="9" fill="var(--bg)"/>
+      <circle cx="32" cy="32" r="3.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="m3-pill" viewBox="0 0 64 64">
+      <g transform="rotate(-35 32 32)">
+        <path fill="currentColor" d="M22 21h9v22h-9a11 11 0 0 1 0-22Z"/>
+        <path fill="currentColor" opacity=".55" d="M33 21h9a11 11 0 0 1 0 22h-9V21Z"/>
+      </g>
+    </symbol>
+    <symbol id="m3-sunny" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+        <path d="M32 7v7M32 50v7M7 32h7M50 32h7M14.3 14.3l5 5M44.7 44.7l5 5M49.7 14.3l-5 5M19.3 44.7l-5 5"/>
+      </g>
+      <circle cx="32" cy="32" r="10" fill="currentColor"/>
+    </symbol>
+    <symbol id="m3-settings" viewBox="0 0 64 64">
+      <g fill="currentColor">
+        <rect x="29" y="4" width="6" height="12" rx="3"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(45 32 32)"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(90 32 32)"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(135 32 32)"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(180 32 32)"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(225 32 32)"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(270 32 32)"/>
+        <rect x="29" y="4" width="6" height="12" rx="3" transform="rotate(315 32 32)"/>
+        <circle cx="32" cy="32" r="16"/>
+      </g>
+      <circle cx="32" cy="32" r="7" fill="var(--bg)"/>
+    </symbol>
+    <symbol id="m3-music" viewBox="0 0 64 64">
+      <path fill="currentColor" d="M23 15 48 9v10L23 25V15Z"/>
+      <rect x="20" y="15" width="5" height="31" rx="2.5" fill="currentColor"/>
+      <rect x="43" y="10" width="5" height="30" rx="2.5" fill="currentColor"/>
+      <ellipse cx="17" cy="46" rx="8" ry="6.5" fill="currentColor"/>
+      <ellipse cx="40" cy="40" rx="8" ry="6.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="m3-wallpaper" viewBox="0 0 64 64">
+      <rect x="6" y="10" width="52" height="44" rx="11" fill="currentColor"/>
+      <circle cx="21" cy="24" r="5" fill="var(--bg)"/>
+      <path d="M12 46l13-13 10 10 8-8 10 10" fill="none" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="m3-battery" viewBox="0 0 64 64">
+      <rect x="23" y="3" width="18" height="9" rx="4" fill="currentColor" opacity=".55"/>
+      <rect x="14" y="10" width="36" height="48" rx="11" fill="currentColor" opacity=".32"/>
+      <rect x="19" y="15" width="26" height="38" rx="7" fill="currentColor"/>
+    </symbol>
+    <symbol id="m3-android" viewBox="0 0 64 64">
+      <path d="M21 11 16 6M43 11l5-5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <path fill="currentColor" d="M12 30c0-11 9-20 20-20s20 9 20 20v17c0 5-4 9-9 9H21c-5 0-9-4-9-9V30Z"/>
+      <circle cx="24" cy="31" r="4" fill="var(--bg)"/>
+      <circle cx="40" cy="31" r="4" fill="var(--bg)"/>
+    </symbol>
+  </svg>
+
   <a class="skip-link" href="#content">Skip to content</a>
 
   <header class="site-header">
@@ -54,7 +138,40 @@
   </header>
 
   <main id="content" tabindex="-1">
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <div class="hero__backdrop" aria-hidden="true">
+        <span class="hero-bit hero-bit--cookie" data-depth="0.55" data-tilt="-7" style="--r:-12deg;--dur:6.5s;--delay:-2s;--drift:-11px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-cookie"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--clover" data-depth="0.8" data-tilt="8" style="--r:9deg;--dur:7.5s;--delay:-5s;--drift:-9px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-clover"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--flower" data-depth="0.65" data-tilt="6" style="--r:-8deg;--dur:8s;--delay:-1s;--drift:-12px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-flower"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--pill hero-bit--wide" data-depth="0.7" data-tilt="-6" style="--r:16deg;--dur:7s;--delay:-6s;--drift:-10px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-pill"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--sunny" data-depth="0.45" data-tilt="7" style="--r:-5deg;--dur:8.5s;--delay:-3s;--drift:-12px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-sunny"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--settings hero-bit--wide" data-depth="0.85" data-tilt="9" style="--r:10deg;--dur:9s;--delay:-7s;--drift:-8px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-settings"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--music" data-depth="0.6" data-tilt="-8" style="--r:-7deg;--dur:7.5s;--delay:-4s;--drift:-10px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-music"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--wallpaper hero-bit--wide" data-depth="0.5" data-tilt="5" style="--r:7deg;--dur:8s;--delay:-8s;--drift:-9px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-wallpaper"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--battery" data-depth="0.75" data-tilt="-6" style="--r:-9deg;--dur:7s;--delay:-5s;--drift:-11px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-battery"></use></svg></span>
+        </span>
+        <span class="hero-bit hero-bit--android hero-bit--wide" data-depth="0.55" data-tilt="8" style="--r:6deg;--dur:6.8s;--delay:-2.5s;--drift:-10px">
+          <span class="hero-bit__drift"><svg viewBox="0 0 64 64" focusable="false"><use href="#m3-android"></use></svg></span>
+        </span>
+      </div>
+
       <div class="hero__copy">
         <p class="hero__kicker">LineageOS ROM Archive</p>
         <h1 class="hero__title" id="hero-title">Lineage<span class="hero__accent">OS</span></h1>
